@@ -1,0 +1,195 @@
+@charset "UTF-8";
+/* ==========================================================================
+   Photron（活图隆）中国官网 · 会员中心（SP / 手机）
+   member_sp.css
+   750 稿 · 1rem = 100px（由 js/resize.js 按视口宽度换算）
+   仅在 max-width:1200px 内覆盖，不回写 PC 规则
+   ========================================================================== */
+@media only screen and (max-width: 1200px) {
+
+/* 01. 面包屑
+   ========================================================================== */
+.member_page{padding:1.3rem 0 .5rem 0;}
+.member_page.is-auth{padding-bottom:.3rem;}
+.member_path{max-width:7.5rem; margin:0 auto; padding:.3rem .24rem .1rem .24rem; box-sizing:border-box;}
+.member_path__inner{display:block; width:100%; max-width:none; padding:0; font-size:.22rem; line-height:1.5; letter-spacing:0;}
+
+/* 02. 通用组件
+   ========================================================================== */
+.member_btn{height:1.04rem; padding:0 .5rem; border-radius:.08rem; font-size:.3rem;}
+.member_btn.is-lg{height:1.14rem; font-size:.32rem;}
+.member_input{height:.9rem; padding:0 .26rem; border-radius:.08rem; font-size:.28rem;}
+.member_field__label{margin-bottom:.14rem; gap:.16rem; font-size:.28rem;}
+.member_field__hint{font-size:.24rem;}
+.member_check{gap:.12rem; font-size:.24rem;}
+.member_check__box{width:.3rem; height:.3rem;}
+.member_check input:checked + .member_check__box::after{left:.08rem; top:0; width:.1rem; height:.18rem; border-width:0 .03rem .03rem 0;}
+.member_select select{height:.92rem; padding:0 .92rem 0 .26rem; border-radius:.08rem; font-size:.28rem;}
+.member_select__arrow{width:.84rem; height:.92rem; border-radius:0 .08rem .08rem 0;}
+.member_select__arrow .icon{font-size:.24rem;}
+.member_badge{width:.68rem; height:.68rem; font-size:.34rem;}
+
+/* 03. 登录・注册
+   ========================================================================== */
+.member_auth{padding:0 0 .2rem 0;}
+.member_auth__card{width:auto; max-width:7.02rem; margin:0 auto; padding:.8rem .4rem .7rem .4rem; border-radius:.08rem;}
+.member_auth__brand img{display:none;}
+.member_auth__sub{margin-top:.1rem; font-size:.44rem; line-height:1.4; color:#1E1E1E;}
+.member_auth__body{display:flex; flex-direction:column; padding:0; margin-top:.7rem;}
+
+/* 扫码区拆成流式元素，顺序对齐手机稿：标题 / 二维码 / 说明 / 协议 /（表单）/ 注册链接 */
+.member_auth__side{display:contents;}
+.member_auth__sttl{order:1; margin-bottom:.32rem; font-size:.3rem;}
+.member_auth__qr{order:2; width:3.86rem; height:3.86rem;}
+.member_auth__tip{order:3; margin-top:.22rem; font-size:.24rem;}
+.member_auth__agree{order:4; margin-top:.16rem; font-size:.2rem; line-height:1.7; white-space:normal;}
+.member_auth__form{order:5; width:100%; margin-top:.56rem;}
+.member_auth__link{order:6; margin-top:.6rem; font-size:.26rem;}
+.member_auth__divider{display:none;}
+
+.member_auth__tabs{justify-content:center; gap:.7rem; margin-bottom:.5rem; border-bottom:0;}
+.member_auth__tabs button{padding:0 0 .1rem 0; border-bottom:#CFCFCF 1px solid; font-size:.3rem; color:#3E3F43;}
+.member_auth__tabs button::after{display:none;}
+.member_auth__tabs button.is-active{border-bottom-color:#1E1E1E; font-weight:500; color:#1E1E1E;}
+.member_auth__panel .member_field + .member_field{margin-top:.4rem;}
+.member_auth__opt{margin:.4rem 0 .4rem 0;}
+.member_auth__opt .member_check{font-size:.24rem;}
+.member_auth__forgot{font-size:.24rem;}
+.member_auth__submit{margin-top:.4rem;}
+.member_inputbox__btn{width:2rem; height:.9rem; font-size:.24rem;}
+.member_inputbox--eye .member_input{padding-right:1rem;}
+.member_inputbox__eye{right:.14rem; font-size:.24rem;}
+.member_auth__back{width:auto; margin-top:.6rem; font-size:.28rem;}
+.member_auth__visual{width:100%; max-width:7.5rem; margin:.6rem auto 0 auto;}
+
+/* 注册 · Step 1 */
+.member_reg__intro{display:block; padding:0; margin-top:.5rem;}
+.member_reg__benefits{width:100%;}
+.member_reg__benefits h3{margin-bottom:.36rem; font-size:.36rem;}
+.member_reg__list li{margin-bottom:.32rem;}
+.member_reg__list li::before{left:-.24rem; top:.16rem; width:.1rem; height:.1rem;}
+.member_reg__list h4{font-size:.3rem;}
+.member_reg__list p{font-size:.24rem;}
+.member_reg__steps{display:block; width:100%; margin:.44rem 0 0 0; padding:.44rem 0 0 0; border-left:0; border-top:#E0E0E0 1px solid;}
+.member_reg__steps_list{padding-top:0;}
+.member_reg__step{grid-template-columns:.68rem 1fr; gap:0 .28rem; margin-bottom:.5rem;}
+.member_reg__step_no{font-size:.24rem;}
+.member_reg__step_no .member_badge{margin-top:.06rem;}
+.member_reg__step_ttl{font-size:.32rem;}
+.member_reg__step_desc{font-size:.24rem;}
+.member_reg__step_note{font-size:.22rem;}
+.member_reg__qr{width:3.7rem; margin:.3rem auto 0 auto;}
+.member_reg__qr img{width:3.7rem; height:auto;}
+
+/* 注册 · Step 2 */
+.member_reg__head{gap:.16rem; margin-bottom:.5rem;}
+.member_reg__head_step{gap:.12rem; font-size:.26rem;}
+.member_reg__head_ttl{font-size:.36rem;}
+.member_form_grid{display:grid; grid-template-columns:1fr; justify-content:stretch; padding:0; row-gap:.36rem;}
+.member_form_grid .member_input{height:.92rem;}
+.member_form_grid .member_field:nth-child(1){order:1;}
+.member_form_grid .member_field:nth-child(3){order:2;}
+.member_form_grid .member_field:nth-child(5){order:3;}
+.member_form_grid .member_field:nth-child(2){order:4;}
+.member_form_grid .member_field:nth-child(4){order:5;}
+.member_form_grid .member_field:nth-child(6){order:6;}
+.member_reg__agree{margin:.52rem 0 .36rem 0;}
+.member_reg__submit{width:100%;}
+
+/* 04. 会员中心布局
+   ========================================================================== */
+.member_inner{flex-direction:column; align-items:stretch; width:100%; max-width:7.5rem; margin:0 auto; padding:0 .24rem; gap:.24rem; box-sizing:border-box;}
+.member_side{width:100%; flex:none;}
+.member_main{width:100%; flex:none;}
+
+.member_profile{flex-direction:row; align-items:center; justify-content:flex-start; gap:.2rem; height:auto; padding:.28rem .3rem; border-radius:.08rem;}
+.member_profile__avatar{width:.72rem; height:.72rem;}
+.member_profile__mail{display:none;}
+.member_profile__name{margin:0; font-size:.32rem; color:#3E3F43;}
+
+.member_nav{display:flex; margin-top:.16rem; min-height:0; border-radius:.08rem; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none;}
+.member_nav::-webkit-scrollbar{display:none;}
+.member_nav a{flex:none; gap:.1rem; height:.88rem; padding:0 .28rem; font-size:.26rem; white-space:nowrap;}
+.member_nav a .icon{font-size:.3rem;}
+.member_nav a.is-active{box-shadow:inset 0 -.04rem 0 #17378C;}
+
+/* 05. 会员专属权益
+   ========================================================================== */
+.member_benefits{padding-top:.1rem;}
+.member_benefits__title{margin-bottom:.1rem; padding:.12rem .08rem 0 .08rem; font-size:.4rem; letter-spacing:.02em;}
+.member_benefits__grid{display:block; padding:0;}
+.member_benefit{display:grid; grid-template-columns:.9rem 1fr; grid-template-rows:auto auto; column-gap:.24rem; row-gap:.08rem; padding:.28rem .08rem; text-align:left; border-right:0; border-bottom:#E9E9E9 1px solid;}
+.member_benefit:last-child{border-bottom:0;}
+.member_benefit__icon{grid-column:1; grid-row:1 / span 2; height:auto; margin:0; align-items:flex-start; justify-content:flex-start;}
+.member_benefit__icon .icon{font-size:.62rem;}
+.member_benefit__ttl{grid-column:2; grid-row:1; align-self:center; margin-bottom:0; font-size:.3rem;}
+.member_benefit__desc{grid-column:2; grid-row:2; max-width:none; margin:0; font-size:.24rem; line-height:1.65;}
+
+/* 06. 内容面板
+   ========================================================================== */
+.member_panel{margin-top:.24rem; min-height:0; padding:.44rem .3rem .52rem .3rem; border-radius:.08rem;}
+.member_panel__title{font-size:.38rem;}
+
+/* 07. 最新新闻
+   ========================================================================== */
+.member_news{margin-top:.32rem;}
+.member_news__item{display:grid; grid-template-columns:auto auto 1fr; align-items:center; gap:.12rem .16rem; min-height:0; padding:.3rem 0;}
+.member_news__item:first-child{padding-top:.06rem;}
+.member_news__date{width:auto; font-size:.24rem;}
+.member_news__tag{width:auto; padding:.02rem .16rem; font-size:.22rem;}
+.member_news__ttl{grid-column:1 / -1; font-size:.26rem; line-height:1.55;}
+
+/* 08. 资料下载 / 软件下载
+   ========================================================================== */
+.member_docs{grid-template-columns:repeat(2, 1fr); gap:.48rem .28rem; margin-top:.4rem;}
+.member_doc__thumb{height:3.2rem;}
+.member_doc__thumb img{max-height:3.2rem;}
+.member_doc__name{margin-top:.2rem; font-size:.24rem;}
+.member_doc__btn{width:100%; height:.8rem; margin-top:.2rem; font-size:.26rem;}
+
+.member_softs{margin-top:.32rem;}
+.member_soft{gap:.24rem; padding:.3rem 0;}
+.member_soft__icon{width:.8rem; height:.8rem;}
+.member_soft__icon .icon{font-size:.44rem;}
+.member_soft__name{font-size:.26rem;}
+.member_soft__meta{font-size:.22rem;}
+.member_soft__btn{width:1.64rem; height:.68rem; font-size:.24rem;}
+
+/* 09. 视频中心
+   ========================================================================== */
+.member_videos{grid-template-columns:1fr; gap:.44rem; margin-top:.4rem;}
+.member_video__thumb{width:100%; height:auto; aspect-ratio:16 / 9;}
+.member_video__ttl{margin-top:.24rem; font-size:.26rem;}
+
+/* 10. 维修中心
+   ========================================================================== */
+.member_repair__lead{margin-top:.2rem; font-size:.26rem; line-height:1.9;}
+.member_repair__grid{grid-template-columns:1fr; gap:.24rem; margin-top:.4rem;}
+.member_repair__card{padding:.4rem .36rem .44rem .36rem;}
+.member_repair__no{width:.92rem; height:.92rem; margin-bottom:.2rem; font-size:.4rem;}
+.member_repair__bt{font-size:.32rem;}
+.member_repair__p{font-size:.26rem;}
+.member_repair__link{font-size:.26rem;}
+.member_repair__note{margin-top:.36rem; padding:.36rem; font-size:.24rem;}
+
+.member_faq{margin-top:.5rem; padding-top:.4rem;}
+.member_faq__ttl{margin-bottom:.1rem; font-size:.32rem;}
+.member_faq__head{gap:.24rem; padding:.28rem 0; font-size:.28rem;}
+.member_faq__head .icon{font-size:.24rem;}
+.member_faq__body{padding:0 0 .3rem 0; font-size:.24rem; line-height:1.9;}
+
+/* 11. 个人主页
+   ========================================================================== */
+.member_mypage__head{gap:.32rem; margin-top:.24rem; padding-bottom:.36rem;}
+.member_mypage__avatar{width:1.12rem; height:1.12rem;}
+.member_mypage__name{font-size:.36rem;}
+.member_mypage__mail{font-size:.24rem;}
+.member_mypage__form{margin-top:.4rem;}
+.member_mypage__row{grid-template-columns:1fr; gap:.12rem; padding:.24rem 0;}
+.member_mypage__label{font-size:.24rem;}
+.member_mypage__value{font-size:.26rem;}
+.member_mypage__row .member_input{max-width:none; height:.9rem;}
+.member_mypage__actions{gap:.24rem; margin-top:.44rem;}
+.member_mypage__actions .member_btn{flex:1;}
+
+}

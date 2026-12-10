@@ -1,0 +1,239 @@
+[
+ {
+  "cn": "旗舰高速摄像机",
+  "en": "Ultra-high-speed camera",
+  "series": [
+   {
+    "cn": "FASTCAM Orion S40",
+    "tag": "高画质+1Mpix@30,000fps",
+    "products": [
+     {
+      "name": "FASTCAM Orion S40",
+      "spec": "最高分辨率：1024×1024像素／全帧：31,250fps"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "cn": "高性能高速摄像机",
+  "en": "High-Speed Camera",
+  "series": [
+   {
+    "cn": "Nova S系列",
+    "tag": "多功能+1Mpix@20,000fps >",
+    "products": [
+     {
+      "name": "FASTCAM Nova S20",
+      "spec": "最高分辨率：1024×1024像素／全帧：18,750fps"
+     },
+     {
+      "name": "FASTCAM Nova S16",
+      "spec": ""
+     },
+     {
+      "name": "FASTCAM Nova S12",
+      "spec": ""
+     },
+     {
+      "name": "FASTCAM Nova S9",
+      "spec": ""
+     },
+     {
+      "name": "FASTCAM Nova 6",
+      "spec": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "cn": "小型&标准款高速摄像机",
+  "en": "Small & Compact High-Speed Camera",
+  "series": [
+   {
+    "cn": "FASTCAM Mini AX系列",
+    "tag": "小型+1Mpix@6,400fps >",
+    "products": [
+     {
+      "name": "FASTCAM Mini AX200",
+      "spec": "最高分辨率：1024×1024像素／全帧：18,750fps"
+     },
+     {
+      "name": "FASTCAM Mini AX100",
+      "spec": ""
+     },
+     {
+      "name": "FASTCAM Mini AX50",
+      "spec": ""
+     }
+    ]
+   },
+   {
+    "cn": "FASTCAM Mini UX系列",
+    "tag": "小型+1.2Mpix@4,000fps >",
+    "products": [
+     {
+      "name": "FASTCAM Mini UX100",
+      "spec": ""
+     },
+     {
+      "name": "FASTCAM Mini UX50",
+      "spec": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "cn": "高解像度高速摄像机",
+  "en": "4K High-Speed Cameras",
+  "series": [
+   {
+    "cn": "Nova R系列",
+    "tag": "多功能+9Mpix@1,250fps >",
+    "products": [
+     {
+      "name": "FASTCAM Nova R5-4K",
+      "spec": "最高分辨率：4096×2304像素／全帧：1250fps"
+     },
+     {
+      "name": "FASTCAM Nova R3-4K",
+      "spec": ""
+     }
+    ]
+   },
+   {
+    "cn": "FASTCAM MiniR 系列",
+    "tag": "小型+9Mpix@1,250fps >",
+    "products": [
+     {
+      "name": "FASTCAM Mini R5-4K",
+      "spec": ""
+     },
+     {
+      "name": "FASTCAM Mini R3-4K",
+      "spec": ""
+     }
+    ]
+   },
+   {
+    "cn": "FASTCAM MiniW 系列",
+    "tag": "小型+2Mpix@5,000fps >",
+    "products": [
+     {
+      "name": "FASTCAM Mini W5",
+      "spec": ""
+     },
+     {
+      "name": "FASTCAM Mini W2",
+      "spec": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "cn": "抗冲击・汽车测试（严苛环境）",
+  "en": "Ruggedized Multi-Head High-Speed Camera",
+  "series": [
+   {
+    "cn": "FASTCAM MH6",
+    "tag": "多头型+耐冲击+超小型相机头",
+    "products": [
+     {
+      "name": "FASTCAM MH6 LT",
+      "spec": "最高分辨率：1920×1400像素／全帧：750帧/秒"
+     },
+     {
+      "name": "FASTCAM MH6",
+      "spec": "最高分辨率：1920×1400像素／全帧：750帧/秒"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "cn": "制造现场专用高速摄像机・机器视觉",
+  "en": "Special-purpose high-speed camera for manufacturing sites",
+  "series": [
+   {
+    "cn": "INFINICAM",
+    "tag": "实时高效+编程自由",
+    "products": [
+     {
+      "name": "INFINICAM",
+      "spec": "最高分辨率：1246×1024像素／全帧：988fps"
+     }
+    ]
+   },
+   {
+    "cn": "PhotoCam Detector",
+    "tag": "生产线监控",
+    "products": [
+     {
+      "name": "PhotoCam Detector",
+      "spec": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "cn": "偏光产品",
+  "en": "Photron Crysta",
+  "series": [
+   {
+    "cn": "高速偏光摄像机CRYSTA 系列",
+    "tag": "",
+    "products": []
+   },
+   {
+    "cn": "流变仪专用高速偏光摄像机Rheo-Iris",
+    "tag": "",
+    "products": []
+   },
+   {
+    "cn": "2D 双折射测量装置PA",
+    "tag": "WPA 系列",
+    "products": []
+   },
+   {
+    "cn": "高速椭圆偏光仪ME",
+    "tag": "SE 系列",
+    "products": []
+   },
+   {
+    "cn": "光学薄膜检测设备KAMAKIRI 系列",
+    "tag": "",
+    "products": []
+   },
+   {
+    "cn": "分光穆勒矩阵偏光测量装置Sci-Ral 系列",
+    "tag": "",
+    "products": []
+   }
+  ]
+ },
+ {
+  "cn": "软件",
+  "en": "Specialized Imaging Systems",
+  "series": [
+   {
+    "cn": "Photron FASTCAM Analysis 2",
+    "tag": "",
+    "products": []
+   },
+   {
+    "cn": "6D-MARKER Analyst",
+    "tag": "",
+    "products": []
+   }
+  ]
+ },
+ {
+  "cn": "停售・服务终止相关",
+  "en": "Stop Selling",
+  "series": []
+ }
+]

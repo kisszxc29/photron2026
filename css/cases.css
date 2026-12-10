@@ -1,0 +1,450 @@
+@charset "utf-8";
+/* ==========================================================================
+   客户案例一览（case/index.html）
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. 面包屑 hero
+   -------------------------------------------------------------------------- */
+.cases_hero{
+  position:relative;
+  height:356px;
+  margin-top:115px;
+  overflow:hidden;
+  background-color:#D3D9E6;
+  background-image:linear-gradient(90deg,
+    #DCE1EC 0%,
+    #E5E9F2 5%,
+    #ECEEF7 10.5%,
+    #F1F4FA 15.5%,
+    #F7F9FE 32%,
+    #F5F8FD 38%,
+    #F2F4FB 47%,
+    #E6EAF3 57%,
+    #D5DBE8 65%,
+    #D3D9E6 70%,
+    #D3D9E6 100%);
+}
+/* 右侧淡色波浪（CSS 渐变近似） */
+.cases_hero::before{
+  content:'';
+  position:absolute;
+  z-index:1;
+  top:-45%;
+  right:-10%;
+  width:56%;
+  height:190%;
+  background:linear-gradient(104deg, rgba(255,255,255,0) 28%, rgba(255,255,255,.16) 46%, rgba(255,255,255,.05) 57%, rgba(255,255,255,0) 74%);
+  transform:rotate(-13deg);
+  pointer-events:none;
+}
+.cases_hero::after{
+  content:'';
+  position:absolute;
+  z-index:1;
+  top:-30%;
+  right:-34%;
+  width:52%;
+  height:170%;
+  background:linear-gradient(104deg, rgba(23,55,140,0) 42%, rgba(23,55,140,.03) 62%, rgba(23,55,140,0) 82%);
+  transform:rotate(-13deg);
+  pointer-events:none;
+}
+.cases_hero .path{
+  position:relative;
+  z-index:2;
+  padding:28px 0 0 50px;
+  font-size:14px;
+  line-height:22px;
+  color:#767676;
+  letter-spacing:.02em;
+}
+.cases_hero .path a{color:#767676;}
+.cases_hero .path a:hover{color:#17378C;}
+.cases_hero_in{
+  position:relative;
+  z-index:2;
+  width:1220px;
+  max-width:96%;
+  margin:0 auto;
+  padding:104px 0 0 50px;
+  box-sizing:border-box;
+  display:flex;
+  align-items:flex-start;
+}
+.cases_hero_ttl{
+  flex:none;
+  font-size:47px;
+  font-weight:400;
+  line-height:1.2;
+  letter-spacing:.02em;
+  color:#3E3F43;
+  font-family:"Noto Sans SC", "Microsoft Yahei", "PingFang SC", "Arial", "Hiragino Sans", sans-serif;
+}
+.cases_hero_txt{
+  flex:0 1 auto;
+  max-width:750px;
+  margin-left:68px;
+  padding-top:4px;
+  font-size:15px;
+  line-height:1.72;
+  letter-spacing:.02em;
+  color:#767676;
+}
+
+/* --------------------------------------------------------------------------
+   2. 筛选区
+   -------------------------------------------------------------------------- */
+.cases_filter{
+  width:1184px;
+  max-width:96%;
+  margin:0 auto;
+  padding-top:90px;
+  box-sizing:border-box;
+}
+.cases_filter_row{
+  display:flex;
+  align-items:flex-start;
+  padding:0 0 46px 8px;
+  border-bottom:1px solid #E0E0E0;
+}
+.cases_filter_row + .cases_filter_row{padding-top:49px; padding-bottom:50px;}
+.cases_filter_label{
+  width:114px;
+  flex:none;
+  font-size:16px;
+  font-weight:500;
+  line-height:22px;
+  letter-spacing:.02em;
+  color:#17378C;
+}
+.cases_filter_body{flex:1; min-width:0;}
+.cases_filter_ul{
+  display:flex;
+  flex-wrap:wrap;
+  gap:30px 48px;
+}
+.cases_filter_ul li{display:flex;}
+
+/* 复选框 */
+.cases_check{
+  display:inline-flex;
+  align-items:center;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.cases_check input{
+  position:absolute;
+  width:1px;
+  height:1px;
+  margin:-1px;
+  padding:0;
+  overflow:hidden;
+  clip:rect(0 0 0 0);
+  white-space:nowrap;
+  border:0;
+}
+.cases_check_box{
+  width:22px;
+  height:22px;
+  flex:none;
+  box-sizing:border-box;
+  border:1.5px solid #99A4BF;
+  border-radius:2px;
+  background-color:#FFFFFF;
+  position:relative;
+  transition:border-color .2s ease, background-color .2s ease;
+}
+.cases_check_box::after{
+  content:'';
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:13px;
+  height:10px;
+  margin:-6px 0 0 -6.5px;
+  background:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 10'%3E%3Cpath d='M1 5.2 4.7 9 12 1' fill='none' stroke='%23FFFFFF' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px 10px no-repeat;
+  opacity:0;
+  transition:opacity .2s ease;
+}
+.cases_check:hover .cases_check_box{border-color:#17378C;}
+.cases_check input:checked + .cases_check_box{border-color:#17378C; background-color:#17378C;}
+.cases_check input:checked + .cases_check_box::after{opacity:1;}
+.cases_check input:focus-visible + .cases_check_box{outline:2px solid rgba(23,55,140,.4); outline-offset:2px;}
+.cases_check_txt{
+  padding-left:9px;
+  font-size:16px;
+  line-height:22px;
+  letter-spacing:.01em;
+  color:#3E3F43;
+}
+
+/* 确认筛选按钮 */
+.cases_filter_btn{margin-top:49px; text-align:center;}
+.cases_filter_btn button{
+  width:159px;
+  height:61px;
+  padding:0;
+  box-sizing:border-box;
+  border:1px solid #17378C;
+  border-radius:0;
+  background-color:#FFFFFF;
+  color:#17378C;
+  font-family:inherit;
+  font-size:16px;
+  letter-spacing:.06em;
+  line-height:1;
+  cursor:pointer;
+  transition:background-color .3s ease, color .3s ease;
+}
+.cases_filter_btn button:hover,
+.cases_filter_btn button:focus{background-color:#17378C; color:#FFFFFF;}
+.cases_filter_btn button:active{background-color:#071C75; border-color:#071C75;}
+
+/* --------------------------------------------------------------------------
+   3. 案例卡片网格
+   -------------------------------------------------------------------------- */
+.cases_list{
+  width:1184px;
+  max-width:96%;
+  margin:0 auto;
+  padding:138px 0 146px;
+  box-sizing:border-box;
+}
+.cases_list_ul{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:96px 58px;
+}
+.cases_card{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+}
+.cases_card.is-hide{display:none;}
+.cases_card__body{
+  display:flex;
+  flex-direction:column;
+  flex:1;
+  min-width:0;
+}
+.cases_card__img{
+  position:relative;
+  overflow:hidden;
+}
+.cases_card__img img{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:16 / 9;
+  object-fit:cover;
+  transition:transform .5s ease;
+}
+.cases_card:hover .cases_card__img img{transform:scale(1.04);}
+.cases_card__ttl{
+  font-size:18px;
+  font-weight:400;
+  line-height:26px;
+  letter-spacing:.01em;
+  color:#17378C;
+  padding-top:17px;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+  transition:color .3s ease;
+}
+.cases_card:hover .cases_card__ttl{color:#071C75;}
+.cases_card__tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  padding-top:20px;
+  margin-top:auto;
+}
+.cases_tag{
+  display:inline-block;
+  height:30px;
+  padding:0 14px;
+  box-sizing:border-box;
+  border-radius:4px;
+  background-color:#EDF0F6;
+  color:#767676;
+  font-size:13px;
+  line-height:30px;
+  letter-spacing:.02em;
+  white-space:nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   4. 相关 CTA（复用 .pickup3，仅补齐桌面端尺寸）
+   sp.css 中的 .pickup3 规则未放在媒体查询内，会覆盖桌面样式，
+   这里以 .cases_cta 作用域还原桌面端表现，不影响其它页面。
+   -------------------------------------------------------------------------- */
+@media only screen and (min-width: 1201px){
+  .cases_cta .pickup3{display:flex; width:1439px; max-width:96%; margin:0 auto; padding:90px 0 100px;}
+  .cases_cta .pickup3 li{flex:1; width:auto; margin:0 49px 0 0; padding:56px 40px 0; text-align:center; background-color:#F4F6FA; display:flex; flex-direction:column;}
+  .cases_cta .pickup3 li:last-child{margin-right:0;}
+  .cases_cta .pickup3 h3{font-size:38px; font-weight:400; line-height:1.3; color:#2B2B2B;}
+  .cases_cta .pickup3 p{font-size:14px; line-height:1.9; color:#5A5A5A; padding-top:18px;}
+  .cases_cta .pickup3_mail{height:50px; border-radius:25px; font-size:16px; margin-top:34px;}
+  .cases_cta .pickup3_tel strong{font-size:36px;}
+  .cases_cta .pickup3_wx p{font-size:14px;}
+  .cases_cta .pickup3_img{margin:auto -40px 0; padding-top:36px; overflow:hidden;}
+  .cases_cta .pickup3_img img{width:100%; height:auto; display:block;}
+}
+
+/* --------------------------------------------------------------------------
+   5. SP（≤1200px）：1rem = 100px，750 设计稿
+   -------------------------------------------------------------------------- */
+@media only screen and (max-width: 1200px){
+
+  .cases_hero{
+    height:6.66rem;
+    margin-top:0;
+    background-color:#D3D9E6;
+    background-image:linear-gradient(152deg,
+      #FBFCFF 0%,
+      #F2F6FD 24%,
+      #E4EAF4 42%,
+      #D9DFEC 54%,
+      #D3D9E6 64%,
+      #D3D9E6 100%);
+  }
+  .cases_hero::before{
+    top:-40%;
+    right:-30%;
+    width:90%;
+    height:180%;
+    background:linear-gradient(104deg, rgba(255,255,255,0) 28%, rgba(255,255,255,.18) 48%, rgba(255,255,255,.06) 60%, rgba(255,255,255,0) 76%);
+    transform:rotate(-14deg);
+  }
+  .cases_hero::after{
+    top:-30%;
+    right:-55%;
+    width:80%;
+    height:170%;
+    transform:rotate(-14deg);
+  }
+  .cases_hero .path{display:none;}
+  .cases_hero_in{
+    display:block;
+    width:auto;
+    max-width:none;
+    padding:2.42rem .38rem 0;
+  }
+  .cases_hero_ttl{
+    font-size:.56rem;
+    line-height:1.2;
+    letter-spacing:.02em;
+  }
+  .cases_hero_txt{
+    max-width:100%;
+    margin-left:0;
+    padding-top:.42rem;
+    font-size:.24rem;
+    line-height:1.667;
+    letter-spacing:.01em;
+  }
+
+  /* 筛选区：标题居中 + 3 列换行 */
+  .cases_filter{
+    width:auto;
+    max-width:none;
+    padding:.86rem .3rem 0;
+  }
+  .cases_filter_row{
+    display:block;
+    padding:0 0 .88rem 0;
+    border-bottom:1px solid #E0E0E0;
+  }
+  .cases_filter_row + .cases_filter_row{
+    padding:.7rem 0 .91rem 0;
+    border-bottom:none;
+  }
+  .cases_filter_label{
+    width:auto;
+    font-size:.44rem;
+    font-weight:500;
+    line-height:1.3;
+    text-align:center;
+    letter-spacing:.04em;
+  }
+  .cases_filter_body{margin-top:.62rem;}
+  .cases_filter_ul{
+    padding-left:.19rem;
+    gap:.54rem .88rem;
+  }
+  .cases_check_box{
+    width:.35rem;
+    height:.35rem;
+    border:.02rem solid #99A4BF;
+    border-radius:.04rem;
+  }
+  .cases_check_box::after{
+    width:.2rem;
+    height:.16rem;
+    margin:-.08rem 0 0 -.1rem;
+    background-size:.2rem .16rem;
+  }
+  .cases_check_txt{
+    padding-left:.27rem;
+    font-size:.24rem;
+    line-height:1.3;
+    letter-spacing:0;
+  }
+  .cases_filter_btn{margin-top:.91rem;}
+  .cases_filter_btn button{
+    width:2.88rem;
+    height:1.09rem;
+    border-width:.01rem;
+    font-size:.3rem;
+    letter-spacing:.04em;
+  }
+
+  /* CTA：补齐 box-sizing，避免 sp.css 的 width:100% + padding 造成横向溢出 */
+  .cases_cta .pickup3,
+  .cases_cta .pickup3 li{box-sizing:border-box;}
+
+  /* 案例列表：单列横向卡片 */
+  .cases_list{
+    width:auto;
+    max-width:none;
+    padding:1.61rem .3rem .94rem;
+  }
+  .cases_list_ul{display:block;}
+  .cases_card{
+    display:flex;
+    flex-direction:row;
+    align-items:center;
+    padding-bottom:.6rem;
+  }
+  .cases_card__img{
+    width:3.4rem;
+    flex:none;
+    margin-right:.3rem;
+  }
+  .cases_card__body{
+    display:block;
+    flex:1;
+    min-width:0;
+  }
+  .cases_card__ttl{
+    font-size:.28rem;
+    line-height:.34rem;
+    padding-top:0;
+    -webkit-line-clamp:3;
+  }
+  .cases_card__tags{
+    padding-top:.19rem;
+    gap:.1rem;
+    margin-top:0;
+  }
+  .cases_tag{
+    height:.41rem;
+    padding:0 .11rem;
+    border-radius:.04rem;
+    font-size:.18rem;
+    line-height:.41rem;
+  }
+}

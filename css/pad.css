@@ -1,0 +1,90 @@
+@media only screen and (min-width:801px) and (max-width:1300px){
+	
+.pad_block{display:block;}
+.pad_inline{display:inline;}
+.pad_none{display:none!important;}
+
+.pad_center{text-align:center;}
+.pad_tal{text-align:left;}
+.pad_w100{width:100%; height:auto;}
+.pad_fn{float:none;}
+
+.pad_pt0{padding-top:0 !important;}
+.pad_pt5{padding-top:5px !important;}
+.pad_pt10{padding-top:10px !important;}
+.pad_pt15{padding-top:15px !important;}
+.pad_pt20{padding-top:20px !important;}
+.pad_pt25{padding-top:25px !important;}
+.pad_pt30{padding-top:30px !important;}
+.pad_pt35{padding-top:35px !important;}
+.pad_pt40{padding-top:40px !important;}
+.pad_pt50{padding-top:50px !important;}
+.pad_pt60{padding-top:60px !important;}
+.pad_pt70{padding-top:70px !important;}
+.pad_pt120{padding-top:120px !important;}
+
+.pad_pl10 {padding-left: 10px;}
+
+
+.photron_news_bg{padding:50px 0 40px 0;}
+.photron_news_title{height:58px; font-size:13px; margin-right:15px;}
+.photron_news_title p{font-size:58px; margin-right:15px;}
+.photron_news_gd{width:calc(100% - 300px);}
+.photron_news_label{width:80px;}
+.photron_news_content{width:calc(100% - 100px);}
+.photron_news_p{font-size:13px;}
+.photron_news_p2 a{width:95%; font-size:13px; line-height:22px;}
+.news-dots{margin-top: 30px;}
+.news-dots .dot{width: 10px; height: 10px;}
+.photron_news_more{width:120px; height:55px; font-size:13px; line-height:55px; margin-top:20px;}
+@media only screen and (max-width: 1000px) {
+.photron_industries_content{padding:20px 15px 0 0;}
+ .photron_industries_title{font-size:50px;}
+.photron_industries_title p{font-size:14px; margin-top:15px;}
+.photron_industries_p{font-size:13px; line-height:25px; padding-top:40px;}
+.photron_industries_content .photron_news_more{margin-top:30px;}
+.carousel-item {width: 230px; padding-right:8px;}
+.photron_industries_tuzi{font-size:25px; top:40px;}
+.photron_industries_tuzi p{font-size:12px;}
+.nav-btn{width: 50px; height: 50px; font-size:13px;}
+.prev-btn {left: 140px;}
+.next-btn { left: 220px;}
+.column-item {width: 339px; padding-right:6px;}
+.nav-column{position: absolute; bottom:28px; transform: translateY(50%); width: 56px; height: 56px; color:#4D4D4D; font-size:14px; border:none; border-radius:50%; background:#FFFFFF; cursor: pointer; z-index: 10;transition:all  0.3s ease; display:none;}
+.photron_column_content{height:160px; padding:20px 15px 12px 15px;}
+.photron_column_label{font-size:11px; line-height:23px; padding:0 11px;}
+.photron_column_bt{height:50px; font-size:15px; padding-top:5px;}
+.photron_column_rq{font-size:11px;}
+.photron_column_rq i{width:40px; height:40px; border:#334A7F 1px solid; border-radius:20px;}
+}
+.photron_service{width:31.5%; padding-top:60px;}
+.photron_service_title{font-size:33px;}
+.photron_service_p{height:80px; font-size:12px; line-height:22px; padding:25px 15px 0 15px;}
+.photron_service_img{padding-top:40px;}
+.photron_service_contact a{width:86%; font-size:17px; line-height:60px;}
+.photron_service_contact a .icon{font-size:26px; margin-right:12px;}
+.photron_service_tel{width:210px; margin:40px auto 0 auto;}
+.photron_service_tel dd img{width:40px; height:auto;}
+.photron_service_tel dt{font-size:16px; padding-left:10px;}
+.photron_service_tel dt p{font-size:32px;}
+.photron_service_weixin{width:210px; margin:30px auto;}
+.photron_service_weixin dd{font-size:44px;}
+.photron_service_weixin dt{font-size:17px; padding-left:15px;}
+
+
+.product_category_title{font-size:30px;}
+.product_category_title p{font-size:14px;}
+.product_category_fl{width:100%; padding-top:20px;}
+.product_category_fl li{width:23%; margin:20px 0 0 2.66%;}
+.product_category_fl li a{width:100%; height:56px; font-size:14px; margin:0; padding:0 12px;}
+.product_category_fl li .icon{font-size:8px;}
+.product_category_xl{font-size:30px;}
+.product_category_list li{width:30%; margin:40px 0 0 5%;}
+.product_category_img img{width:100%; height:auto;}
+.product_category_bt{font-size:18px; padding-top:20px;}
+.product_category_p{font-size:13px; line-height:22px;}
+.product_category_table{font-size:12px; padding-top:15px;}
+.product_category_table th{width:100px;}
+
+
+}

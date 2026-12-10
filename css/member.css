@@ -1,0 +1,271 @@
+@charset "UTF-8";
+/* ==========================================================================
+   Photron（活图隆）中国官网 · 会员中心（PC）
+   member.css
+   01. 面包屑
+   02. 通用组件（按钮 / 表单 / 复选框 / 下拉 / 步骤徽标）
+   03. 登录・注册
+   04. 会员中心布局（侧栏 + 内容）
+   05. 会员专属权益
+   06. 内容面板
+   07. 会员主页 · 最新新闻
+   08. 资料下载 / 软件下载
+   09. 视频中心
+   10. 维修中心（含常见问题）
+   11. 个人主页
+   ========================================================================== */
+
+/* 01. 面包屑
+   ========================================================================== */
+.member_page{padding:115px 0 60px 0; background:#F7F8F8;}
+.member_page.is-auth{padding-bottom:40px; background:#EFEFEF;}
+/* 会员页与页脚之间不留白：灰底直接接蓝色页脚 */
+.member_page ~ .footer_bg{margin-top:0;}
+.member_path{padding:30px 0 16px 0;}
+.member_path__inner{display:block; width:1356px; max-width:calc(100% - 80px); margin:0 auto; padding:0; font-size:14px; line-height:1.4; letter-spacing:.02em; color:#767676;}
+.member_path__inner a{color:#767676;}
+.member_path__inner a:hover{color:#17378C;}
+.member_path__inner span{color:#17378C;}
+
+/* 02. 通用组件
+   ========================================================================== */
+/* 会员组件统一按 border-box 计算（不改动全局重置） */
+.member_btn,.member_input,.member_check__box,.member_select select,.member_badge,
+.member_auth__card,.member_auth__qr,.member_auth__tabs button,.member_inputbox__btn,
+.member_inputbox__eye,.member_panel,.member_profile,.member_news__item,.member_news__tag,
+.member_doc__thumb,.member_video__thumb,.member_faq__head,
+.member_repair__card,.member_repair__no,.member_soft__icon,.member_reg__step,
+.member_reg__steps{box-sizing:border-box;}
+.member_btn{display:inline-flex; align-items:center; justify-content:center; height:49px; padding:0 24px; border:0; border-radius:4px; background:#17378C; color:#FFFFFF; font-family:inherit; font-size:16px; line-height:1; letter-spacing:.04em; box-sizing:border-box; cursor:pointer; transition:background .25s ease;}
+.member_btn:hover{background:#071C75; color:#FFFFFF;}
+.member_btn.is-block{width:100%;}
+.member_btn.is-lg{height:57px; font-size:17px;}
+.member_btn.is-ghost{background:#FFFFFF; color:#17378C; border:#17378C 1px solid;}
+.member_btn.is-ghost:hover{background:#EEF1F7;}
+
+.member_input{width:100%; height:41px; padding:0 14px; border:#E0E0E0 1px solid; border-radius:4px; background:#FFFFFF; font-family:inherit; font-size:15px; line-height:1.4; color:#3E3F43; box-sizing:border-box; transition:border-color .2s, box-shadow .2s;}
+.member_input::placeholder{color:#B5B5B5;}
+.member_input:focus{outline:none; border-color:#17378C; box-shadow:0 0 0 1px #17378C;}
+
+.member_field__label{display:flex; align-items:center; gap:10px; margin-bottom:6px; font-size:16px; font-weight:500; line-height:1.3; color:#3E3F43;}
+.member_field__hint{font-size:14px; font-weight:400; color:#17378C;}
+.member_field__hint:hover{text-decoration:underline;}
+
+.member_check{display:inline-flex; align-items:center; gap:8px; font-size:13px; line-height:1.4; color:#3E3F43; cursor:pointer;}
+.member_check input{position:absolute; width:1px; height:1px; opacity:0; overflow:hidden;}
+.member_check__box{position:relative; width:15px; height:15px; flex:none; border:#CBCBCB 1px solid; border-radius:2px; background:#FFFFFF; box-sizing:border-box; transition:background .2s, border-color .2s;}
+.member_check input:checked + .member_check__box{background:#17378C; border-color:#17378C;}
+.member_check input:checked + .member_check__box::after{content:""; position:absolute; left:4px; top:0; width:5px; height:9px; border:solid #FFFFFF; border-width:0 1.5px 1.5px 0; transform:rotate(45deg);}
+
+.member_select{position:relative; display:flex;}
+.member_select select{-webkit-appearance:none; appearance:none; width:100%; height:44px; padding:0 46px 0 14px; border:#E0E0E0 1px solid; border-radius:4px; background:#FFFFFF; font-family:inherit; font-size:15px; color:#3E3F43; cursor:pointer;}
+.member_select select:focus{outline:none; border-color:#17378C;}
+.member_select select.is-empty{color:#9A9A9A;}
+.member_select__arrow{position:absolute; right:0; top:0; width:42px; height:44px; display:flex; align-items:center; justify-content:center; border-radius:0 4px 4px 0; background:#8A8A8A; color:#FFFFFF; pointer-events:none;}
+.member_select__arrow .icon{font-size:12px;}
+
+.member_badge{display:inline-flex; align-items:center; justify-content:center; width:42px; height:42px; border-radius:50%; background:#17378C; color:#FFFFFF; font-size:20px; font-weight:500; line-height:1;}
+
+/* 03. 登录・注册
+   ========================================================================== */
+.member_auth{padding-bottom:10px;}
+.member_auth__card{position:relative; z-index:2; width:1026px; max-width:calc(100% - 80px); margin:0 auto; padding:50px 0 40px 0; border-radius:4px; background:#FDFDFD; box-sizing:border-box;}
+.member_auth__brand{text-align:center;}
+.member_auth__brand img{width:188px; height:auto; margin:0 auto;}
+.member_auth__sub{margin-top:6px; font-size:17px; line-height:1.6; color:#1E1E1E;}
+.member_auth__body{display:flex; padding:0 188px 0 60px; margin-top:48px;}
+
+.member_auth__side{width:250px; flex:none;}
+.member_auth__sttl{margin-bottom:22px; font-size:19px; font-weight:500; line-height:1.4; color:#1E1E1E; text-align:center;}
+.member_auth__qr{width:188px; height:188px; margin:0 auto; border:#EFEFEF 1px solid; background:#FFFFFF; box-sizing:border-box; overflow:hidden;}
+.member_auth__qr img{width:100%; height:auto;}
+.member_auth__tip{margin-top:9px; font-size:14px; color:#1E1E1E; text-align:center;}
+.member_auth__agree{margin-top:12px; font-size:13px; line-height:1.7; color:#767676; text-align:center; white-space:nowrap;}
+.member_auth__agree a{color:#767676; text-decoration:underline;}
+.member_auth__agree a:hover{color:#17378C;}
+.member_auth__link{display:block; margin-top:34px; font-size:14px; color:#17378C; text-align:center;}
+.member_auth__link:hover{text-decoration:underline;}
+
+.member_auth__divider{width:1px; flex:none; margin:0 87px 0 45px; background:#E0E0E0;}
+
+.member_auth__form{width:394px; flex:none;}
+.member_auth__tabs{display:flex; gap:44px; margin-bottom:21px; border-bottom:#E0E0E0 1px solid;}
+.member_auth__tabs button{position:relative; padding:0 0 13px 0; border:0; background:none; font-family:inherit; font-size:16px; line-height:1.4; letter-spacing:.02em; color:#3E3F43; cursor:pointer;}
+.member_auth__tabs button::after{content:""; position:absolute; left:0; right:0; bottom:-1px; height:2px; background:transparent; transition:background .2s;}
+.member_auth__tabs button.is-active{color:#1E1E1E;}
+.member_auth__tabs button.is-active::after{background:#17378C;}
+.member_auth__panel[hidden]{display:none;}
+.member_auth__panel .member_field + .member_field{margin-top:24px;}
+.member_auth__opt{display:flex; align-items:center; justify-content:space-between; margin:20px 0 24px 0;}
+.member_auth__opt .member_check{font-size:13px;}
+.member_auth__forgot{font-size:13px; color:#767676;}
+.member_auth__forgot:hover{color:#17378C; text-decoration:underline;}
+.member_auth__submit{margin-top:24px;}
+
+.member_inputbox{display:flex;}
+.member_inputbox__field{position:relative; flex:1; min-width:0;}
+.member_inputbox--code .member_input{border-radius:4px 0 0 4px;}
+.member_inputbox__btn{flex:none; width:110px; height:41px; border:#E0E0E0 1px solid; border-left:0; border-radius:0 4px 4px 0; background:#F5F5F5; font-family:inherit; font-size:14px; color:#767676; cursor:pointer; transition:background .2s, color .2s;}
+.member_inputbox__btn:hover{background:#EEF1F7; color:#17378C;}
+.member_inputbox__btn:disabled{color:#9A9A9A; cursor:default;}
+.member_inputbox--eye .member_input{padding-right:52px;}
+.member_inputbox__eye{position:absolute; right:10px; top:50%; transform:translateY(-50%); padding:0 4px; border:0; background:none; font-family:inherit; font-size:13px; line-height:1.2; color:#767676; cursor:pointer;}
+.member_inputbox__eye:hover{color:#17378C;}
+
+.member_auth__back{position:relative; z-index:2; display:block; width:200px; margin:40px auto 0 auto; font-size:14px; color:#17378C; text-align:center;}
+.member_auth__back:hover{text-decoration:underline;}
+.member_auth__visual{position:relative; z-index:1; width:1590px; max-width:100%; margin:-120px auto 0 auto;}
+.member_auth__visual img{width:100%; height:auto;}
+
+/* 注册 · Step 1 */
+.member_reg__intro{display:flex; padding:0 94px; margin-top:64px;}
+.member_reg__benefits{width:366px; flex:none;}
+.member_reg__benefits h3{margin-bottom:48px; font-size:24px; font-weight:700; line-height:1.3; letter-spacing:.02em; color:#17378C;}
+.member_reg__list li{position:relative; margin-bottom:22px;}
+.member_reg__list li::before{content:""; position:absolute; left:-17px; top:10px; width:6px; height:6px; border-radius:50%; background:#17378C;}
+.member_reg__list h4{font-size:19px; font-weight:500; line-height:1.4; color:#1E1E1E;}
+.member_reg__list p{margin-top:6px; font-size:14px; line-height:1.6; color:#3E3F43;}
+.member_reg__steps{display:flex; align-items:flex-start; justify-content:space-between; width:540px; flex:none; margin-left:4px; padding-left:42px; border-left:#E0E0E0 1px solid; box-sizing:border-box;}
+.member_reg__steps_list{padding-top:44px;}
+.member_reg__step{display:grid; grid-template-columns:42px 1fr; gap:0 20px; margin-bottom:78px;}
+.member_reg__step_no{grid-row:span 2; font-size:14px; line-height:1.4; color:#1E1E1E;}
+.member_reg__step_no .member_badge{margin-top:4px;}
+.member_reg__step_ttl{font-size:21px; font-weight:500; line-height:1.5; color:#1E1E1E;}
+.member_reg__step_desc{grid-column:2; margin-top:2px; font-size:14px; color:#3E3F43;}
+.member_reg__step_note{grid-column:2; margin-top:10px; font-size:13px; line-height:1.8; color:#767676;}
+.member_reg__step_note a{color:#767676; text-decoration:underline;}
+.member_reg__step_note a:hover{color:#17378C;}
+.member_reg__qr{width:185px; flex:none; margin-top:5px;}
+.member_reg__qr img{width:185px; height:auto;}
+
+/* 注册 · Step 2 */
+.member_reg__head{display:flex; align-items:center; justify-content:center; gap:12px; margin-bottom:56px;}
+.member_reg__head_step{display:flex; align-items:center; gap:8px; font-size:17px; color:#1E1E1E;}
+.member_reg__head_ttl{font-size:24px; font-weight:700; line-height:1.4; letter-spacing:.02em; color:#1E1E1E;}
+.member_form_grid{display:grid; grid-template-columns:346px 346px; justify-content:space-between; padding:0 145px 0 114px; row-gap:34px;}
+.member_form_grid .member_field + .member_field{margin-top:0;}
+.member_form_grid .member_input{height:44px;}
+.member_reg__agree{display:flex; justify-content:center; margin:47px 0 19px 0;}
+.member_reg__submit{display:flex; width:394px; margin:0 auto;}
+
+/* 04. 会员中心布局
+   ========================================================================== */
+.member_inner{display:flex; align-items:flex-start; gap:33px; width:1356px; max-width:calc(100% - 80px); margin:0 auto;}
+.member_side{display:flex; flex-direction:column; width:328px; flex:none;}
+.member_main{flex:1; min-width:0;}
+
+.member_profile{display:flex; flex-direction:column; align-items:center; height:289px; padding-top:58px; border-radius:2px; background:#FFFFFF; box-sizing:border-box;}
+.member_profile__avatar{width:93px; height:93px; border-radius:50%; background:#A3A3A3;}
+.member_profile__mail{margin-top:40px; font-size:16px; font-weight:500; color:#767676;}
+.member_profile__name{margin-top:4px; font-size:20px; line-height:1.4; color:#3E3F43;}
+
+.member_nav{flex:1; margin-top:16px; min-height:592px; border-radius:2px; background:#FFFFFF; overflow:hidden;}
+.member_nav a{display:flex; align-items:center; gap:14px; height:58px; padding-left:54px; font-size:16px; line-height:1.4; color:#767676; transition:background .2s, color .2s;}
+.member_nav a .icon{flex:none; font-size:18px; color:#8A8A8A;}
+.member_nav a:hover{background:#F6F7FA; color:#17378C;}
+.member_nav a:hover .icon{color:#17378C;}
+.member_nav a.is-active{background:#EEF1F7; color:#3E3F43;}
+.member_nav a.is-active .icon{color:#17378C;}
+
+/* 05. 会员专属权益
+   ========================================================================== */
+.member_benefits{padding-top:24px;}
+.member_benefits__title{margin-bottom:40px; padding-left:105px; font-size:25px; font-weight:700; line-height:1.2; letter-spacing:.04em; color:#17378C;}
+.member_benefits__grid{display:grid; grid-template-columns:repeat(3, 1fr); padding:0 105px;}
+.member_benefit{padding:0 16px; text-align:center; border-right:#E9E9E9 1px solid;}
+.member_benefit:last-child{border-right:0;}
+.member_benefit__icon{display:flex; align-items:center; justify-content:center; height:88px; margin-bottom:20px; color:#17378C;}
+.member_benefit__icon .icon{font-size:52px;}
+.member_benefit__ttl{margin-bottom:12px; font-size:19px; font-weight:500; line-height:1.3; color:#1E1E1E;}
+.member_benefit__desc{max-width:232px; margin:0 auto; font-size:14px; line-height:1.6; color:#3E3F43;}
+
+/* 06. 内容面板
+   ========================================================================== */
+.member_panel{margin-top:88px; min-height:548px; padding:52px 64px 56px 64px; border-radius:2px; background:#FFFFFF; box-sizing:border-box;}
+.member_panel__title{font-size:24px; font-weight:500; line-height:1.25; letter-spacing:.02em; color:#3E3F43;}
+
+/* 07. 会员主页 · 最新新闻
+   ========================================================================== */
+.member_news{margin-top:64px;}
+.member_news__item{display:flex; align-items:center; gap:38px; min-height:112px; padding:26px 0; border-bottom:#F0F0F0 1px solid;}
+.member_news__item:first-child{padding-top:0;}
+.member_news__date{width:108px; flex:none; font-size:16px; letter-spacing:.02em; color:#3E3F43;}
+.member_news__tag{width:100px; flex:none; padding:2px 0; border:#DCDCDC 1px solid; border-radius:2px; font-size:14px; color:#3E3F43; text-align:center; white-space:nowrap;}
+.member_news__ttl{font-size:15px; line-height:1.5; color:#3E3F43; transition:color .2s;}
+.member_news__item:hover .member_news__ttl{color:#17378C;}
+
+/* 08. 资料下载 / 软件下载
+   ========================================================================== */
+.member_docs{display:grid; grid-template-columns:repeat(4, 160px); justify-content:space-between; gap:34px 0; margin-top:54px;}
+.member_doc{text-align:center;}
+.member_doc__thumb{display:flex; align-items:center; justify-content:center; height:226px;}
+.member_doc__thumb img{max-width:100%; max-height:226px; box-shadow:0 2px 10px rgba(0,0,0,.07);}
+.member_doc__name{margin-top:18px; font-size:15px; line-height:1.5; color:#3E3F43; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.member_doc__btn{width:160px; height:38px; margin-top:20px; padding:0; font-size:15px;}
+
+.member_softs{margin-top:44px;}
+.member_soft{display:flex; align-items:center; gap:28px; padding:24px 0; border-bottom:#F0F0F0 1px solid;}
+.member_soft__icon{width:52px; height:52px; flex:none; display:flex; align-items:center; justify-content:center; border-radius:4px; background:#F2F5FB; color:#17378C;}
+.member_soft__icon .icon{font-size:24px;}
+.member_soft__body{flex:1; min-width:0;}
+.member_soft__name{font-size:16px; line-height:1.5; color:#3E3F43;}
+.member_soft__meta{margin-top:4px; font-size:13px; color:#767676;}
+.member_soft__btn{width:128px; height:38px; flex:none; padding:0; font-size:15px;}
+
+/* 09. 视频中心
+   ========================================================================== */
+.member_videos{display:grid; grid-template-columns:repeat(3, 226px); justify-content:space-between; gap:62px 0; margin-top:54px;}
+.member_video__thumb{position:relative; display:block; width:226px; height:127px; background:#111111; overflow:hidden;}
+.member_video__thumb img{width:100%; height:100%; object-fit:cover; transition:transform .5s ease;}
+.member_video__thumb:hover img{transform:scale(1.06);}
+.member_video__ttl{display:block; margin-top:22px; font-size:14px; font-weight:500; line-height:1.5; color:#334A7F; text-align:center;}
+.member_video__ttl:hover{text-decoration:underline;}
+
+/* 10. 维修中心
+   ========================================================================== */
+.member_repair__lead{margin-top:18px; font-size:15px; line-height:1.9; color:#3E3F43;}
+.member_repair__grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:26px; margin-top:40px;}
+.member_repair__card{padding:30px 32px 32px 32px; border:#ECECEC 1px solid; border-radius:3px; background:#FBFBFC; transition:border-color .25s, box-shadow .25s, background .25s;}
+.member_repair__card:hover{background:#FFFFFF; border-color:#DFE4EF; box-shadow:0 6px 22px rgba(23,55,140,.07);}
+.member_repair__no{display:inline-flex; align-items:center; justify-content:center; width:46px; height:46px; margin-bottom:16px; border-radius:50%; background:#EEF1F7; color:#17378C; font-family:'Barlow Condensed',sans-serif; font-size:20px; font-weight:600; line-height:1; letter-spacing:.02em;}
+.member_repair__bt{margin-bottom:8px; font-size:17px; font-weight:500; line-height:1.4; color:#1E1E1E;}
+.member_repair__p{font-size:14px; line-height:1.8; color:#3E3F43;}
+.member_repair__link{display:inline-flex; align-items:center; gap:6px; margin-top:16px; font-size:14px; color:#17378C;}
+.member_repair__link .icon{font-size:10px;}
+.member_repair__link:hover{text-decoration:underline;}
+.member_repair__note{margin-top:36px; padding:24px 28px; border-radius:3px; background:#F4F6FB; font-size:14px; line-height:1.9; color:#767676;}
+.member_repair__note strong{font-weight:500; color:#17378C;}
+
+.member_faq{margin-top:56px; padding-top:36px; border-top:#E0E0E0 1px solid;}
+.member_faq__ttl{margin-bottom:10px; font-size:20px; font-weight:500; color:#17378C;}
+.member_faq__item{border-bottom:#F0F0F0 1px solid;}
+.member_faq__head{display:flex; align-items:center; justify-content:space-between; gap:20px; width:100%; padding:20px 0; border:0; background:none; font-family:inherit; font-size:16px; line-height:1.5; color:#3E3F43; text-align:left; cursor:pointer;}
+.member_faq__head .icon{flex:none; font-size:12px; color:#17378C; transition:transform .3s;}
+.member_faq__item.is-open .member_faq__head{color:#17378C;}
+.member_faq__item.is-open .member_faq__head .icon{transform:rotate(180deg);}
+.member_faq__body{display:none; padding:0 0 22px 0; font-size:14px; line-height:1.9; color:#767676;}
+.member_faq__item.is-open .member_faq__body{display:block;}
+
+/* 11. 个人主页
+   ========================================================================== */
+.member_mypage__head{display:flex; align-items:center; gap:28px; margin-top:32px; padding-bottom:34px; border-bottom:#F0F0F0 1px solid;}
+.member_mypage__avatar{width:84px; height:84px; flex:none; border-radius:50%; background:#A3A3A3;}
+.member_mypage__name{font-size:22px; line-height:1.4; color:#1E1E1E;}
+.member_mypage__mail{margin-top:4px; font-size:14px; color:#767676;}
+.member_mypage__form{margin-top:40px;}
+.member_mypage__row{display:grid; grid-template-columns:160px 1fr; align-items:center; gap:24px; padding:16px 0; border-bottom:#ECECEC 1px dashed;}
+.member_mypage__label{font-size:15px; color:#767676;}
+.member_mypage__value{font-size:15px; color:#3E3F43;}
+.member_mypage__row .member_input{max-width:394px; height:40px;}
+.member_mypage__actions{display:flex; gap:16px; margin-top:34px;}
+
+/* 12. 桌面端窄屏兜底（1200 以下由 member_sp.css 接管，此处只防溢出）
+   ========================================================================== */
+@media only screen and (max-width: 1440px) {
+.member_inner{width:100%; padding:0 40px; box-sizing:border-box;}
+.member_path__inner{max-width:calc(100% - 80px);}
+.member_form_grid{padding:0 100px;}
+.member_reg__intro{padding:0 60px;}
+.member_auth__body{padding:0 120px 0 60px;}
+.member_auth__divider{margin:0 60px 0 40px;}
+}
