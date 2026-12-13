@@ -289,7 +289,7 @@ body{font-size:.24rem; line-height:.4rem;}
 .fluid_video{padding-top:.5rem;}
 .fluid_video h4{font-size:.28rem; padding-bottom:.2rem;}
 .fluid_video img{width:100%;}
-.fluid_video a::after{width:.9rem; height:.62rem; margin:-.31rem 0 0 -.45rem;}
+.fluid_video > a::after{width:.9rem; height:.62rem; margin:-.31rem 0 0 -.45rem;}
 
 .fluid_case{display:block; padding-top:.4rem;}
 .fluid_case_img{width:100%;}
@@ -507,4 +507,10 @@ html,body{overflow-x:hidden;}
   .wx_modal_img img{width:3.4rem;}
   .wx_modal_p{font-size:.24rem; padding-top:.2rem;}
   .wx_modal_close{font-size:.44rem; right:.14rem; top:.1rem;}
+
+  .photocam_adv{display:block; padding-top:.3rem;}
+  .photocam_adv__col{width:100%;}
+  .photocam_adv__col + .photocam_adv__col{margin-top:.6rem;}
+  .photocam_adv__t{font-size:.3rem;}
+  .photocam_adv__p{font-size:.28rem; line-height:1.75; padding-top:.12rem;}
 }

@@ -1,0 +1,9 @@
+/* WxLogin iframe 内：隐藏标题和底部文案，二维码保持完整 */
+.impowerBox{width:200px!important; margin:0 auto!important;}
+.impowerBox .title{display:none!important;}
+.impowerBox .info{display:none!important;}
+.impowerBox .status{display:none!important;}
+.impowerBox .qrcode{width:180px!important; margin:0 auto!important; border:0!important;}
+.impowerBox .qrcode img{width:180px!important; height:180px!important;}
+.impowerBox .status_icon,
+.impowerBox .status_txt{display:none!important;}

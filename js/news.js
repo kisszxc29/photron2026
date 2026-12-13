@@ -1,94 +1,116 @@
-$(function () {
-  var $track = $('.photron_news_ul');
-  var $items = $track.find('li');
-  var $dotsContainer = $('.news-dots');
-  var $prevBtn = $('.news-carousel-prev');
-  var $nextBtn = $('.news-carousel-next');
-  var count = $items.length;
-  var current = 0;
-  var timer = null;
+(function ($) {
+  var state = {
+    timer: null,
+    current: 0,
+    count: 0,
+    isHovering: false,
+    bound: false,
+  };
   var INTERVAL = 4000;
-  var isHovering = false;
 
-  // 生成指示点
-  for (var i = 0; i < count; i++) {
-    $dotsContainer.append('<span class="dot' + (i === 0 ? ' active' : '') + '"></span>');
-  }
-  var $dots = $dotsContainer.find('.dot');
-
-  // 切换
-  function goTo(index) {
-    if (index < 0) index = count - 1;
-    if (index >= count) index = 0;
-    current = index;
-    $track.css('transform', 'translateX(-' + (index * (100 / count)) + '%)');
-    $dots.removeClass('active').eq(index).addClass('active');
-  }
-
-  // 清定时器
   function stopAuto() {
-    if (timer) {
-      clearInterval(timer);
-      timer = null;
+    if (state.timer) {
+      clearInterval(state.timer);
+      state.timer = null;
     }
   }
 
-  // 启定时器（✅ 先清再建）
   function startAuto() {
     stopAuto();
-    timer = setInterval(function () {
-      if (!isHovering) {
-        goTo(current + 1);
+    if (state.count <= 1) return;
+    state.timer = setInterval(function () {
+      if (!state.isHovering) {
+        goTo(state.current + 1);
       }
     }, INTERVAL);
   }
 
-  // dot 点击
-  $dots.on('click', function () {
-    goTo($(this).index());
-    startAuto(); // ✅ 这里只用 startAuto
-  });
+  function goTo(index) {
+    var $track = $('.photron_news_ul').first();
+    var $dots = $('.news-dots .dot');
+    if (state.count <= 0) return;
+    if (index < 0) index = state.count - 1;
+    if (index >= state.count) index = 0;
+    state.current = index;
+    // 轨道总宽 = count * 100%，每屏移动 100/count %
+    $track.css('transform', 'translateX(-' + (index * (100 / state.count)) + '%)');
+    $dots.removeClass('active').eq(index).addClass('active');
+    $track.find('li').removeClass('active').eq(index).addClass('active');
+  }
 
-  // 左右箭头
-  $prevBtn.on('click', function () {
-    goTo(current - 1);
-    startAuto();
-  });
+  function bindOnce() {
+    if (state.bound) return;
+    state.bound = true;
 
-  $nextBtn.on('click', function () {
-    goTo(current + 1);
-    startAuto();
-  });
-
-  // 悬停
-  $('.photron_news').hover(
-    function () {
-      isHovering = true;
-    },
-    function () {
-      isHovering = false;
+    $(document).on('click.photronNews', '.news-dots .dot', function () {
+      goTo($(this).index());
       startAuto();
-    }
-  );
+    });
 
-  // 触摸
-  var startX = 0;
-  $track.on('touchstart', function (e) {
-    startX = e.originalEvent.touches[0].clientX;
-  });
-  $track.on('touchend', function (e) {
-    var endX = e.originalEvent.changedTouches[0].clientX;
-    if (startX - endX > 50) {
-      goTo(current + 1);
-    } else if (endX - startX > 50) {
-      goTo(current - 1);
+    $(document).on('click.photronNews', '.news-carousel-prev', function () {
+      goTo(state.current - 1);
+      startAuto();
+    });
+
+    $(document).on('click.photronNews', '.news-carousel-next', function () {
+      goTo(state.current + 1);
+      startAuto();
+    });
+
+    $(document).on('mouseenter.photronNews', '.photron_news', function () {
+      state.isHovering = true;
+    });
+    $(document).on('mouseleave.photronNews', '.photron_news', function () {
+      state.isHovering = false;
+      startAuto();
+    });
+
+    var startX = 0;
+    $(document).on('touchstart.photronNews', '.photron_news_ul', function (e) {
+      startX = e.originalEvent.touches[0].clientX;
+    });
+    $(document).on('touchend.photronNews', '.photron_news_ul', function (e) {
+      var endX = e.originalEvent.changedTouches[0].clientX;
+      if (startX - endX > 50) {
+        goTo(state.current + 1);
+      } else if (endX - startX > 50) {
+        goTo(state.current - 1);
+      }
+      startAuto();
+    });
+  }
+
+  window.initPhotronNewsCarousel = function () {
+    var $track = $('.photron_news_ul').first();
+    if (!$track.length) return;
+    var $items = $track.find('li');
+    var $dotsContainer = $track.closest('.photron_news_gd').find('.news-dots');
+    state.count = $items.length;
+    state.current = 0;
+    stopAuto();
+    $dotsContainer.empty();
+    $track.css('transform', '');
+
+    if (state.count <= 0) {
+      return;
     }
+
+    // 与静态页一致：N 条时轨道宽 N*100%，每项 100/N%
+    $track.css('width', (state.count * 100) + '%');
+    $items.css('width', (100 / state.count) + '%');
+
+    for (var i = 0; i < state.count; i++) {
+      $dotsContainer.append('<span class="dot' + (i === 0 ? ' active' : '') + '"></span>');
+    }
+
+    bindOnce();
+    goTo(0);
     startAuto();
+  };
+
+  $(function () {
+    if ($('.photron_news_ul li').length) {
+      window.initPhotronNewsCarousel();
+    }
   });
-
-  // 初始化
-  goTo(0);
-  startAuto();
-});
-
-
+})(jQuery);

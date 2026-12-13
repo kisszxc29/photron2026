@@ -299,3 +299,22 @@ jQuery(document).ready(function($) {
 	$m.on('click', '.wx_modal_mask, .wx_modal_close', closeWx);
 	$(document).on('keydown', function(e) { if (e.keyCode === 27) closeWx(); });
 });
+
+/* 行业与应用 下拉：hover 切换右侧详情（暂用流体内容，仅替换标题与主链接） */
+jQuery(document).ready(function($) {
+	var $case = $('.nav_sub_case');
+	if (!$case.length) return;
+	var $cats = $case.find('.nav_sub_case_cat');
+	var $detail = $case.find('.nav_sub_case_detail');
+	function showCat($cat) {
+		$cats.removeClass('is-on');
+		$cat.addClass('is-on');
+		var title = $cat.attr('data-title') || $.trim($cat.text());
+		var href = $cat.attr('href');
+		$detail.find('.nav_sub_case_title').text(title);
+		$detail.find('.nav_sub_case_arrow').attr('aria-label', '查看' + title);
+		$detail.find('.nav_sub_case_thumb, .nav_sub_case_arrow, .nav_sub_case_biglink').attr('href', href);
+	}
+	$cats.on('mouseenter focusin', function() { showCat($(this)); });
+	showCat($cats.filter('.is-on').first());
+});

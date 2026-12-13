@@ -56,6 +56,12 @@
 .contact_form_input{width:100%; height:55px; padding:0 16px; box-sizing:border-box; color:#3E3F43; font-size:15px; border:1px solid #DDD; border-radius:3px; background-color:#FFFFFF;}
 .contact_form_input:focus,.contact_form_textarea:focus,.contact_form_select select:focus{outline:none; border-color:#17378C;}
 
+.consult_cp{display:flex; justify-content:space-between;}
+.consult_cpm{font-size:20px; line-height:1.5;}
+.consult_cpm span{color:#283c87; font-size:30px; font-weight:500;}
+.consult_cpa{width:150px; color:#666; font-size:15px; line-height:44px; padding-left:12px; background:#F2F2F2; box-sizing:border-box;}
+.consult_cpa .icon{color:#00a545; font-size:12px; margin-right:8px;}
+
 .contact_form_select{position:relative; width:272px; max-width:100%; height:55px;}
 .contact_form_select select{width:calc(100% - 56px); height:55px; padding:0 14px; box-sizing:border-box; color:#3E3F43; font-size:15px; border:1px solid #DDD; border-right:none; border-radius:3px 0 0 3px; background-color:#FFFFFF; -webkit-appearance:none; appearance:none; cursor:pointer;}
 .contact_form_select_arrow{position:absolute; top:0; right:0; width:56px; height:55px; color:#FFFFFF; background-color:#C9CACA; display:flex; align-items:center; justify-content:center; pointer-events:none;}
@@ -165,6 +171,11 @@
 .contact_terms_agree input:checked::after{top:.03rem; left:.08rem; width:.06rem; height:.12rem;}
 .contact_submit{width:4.2rem; height:.8rem; margin-top:.4rem; font-size:.28rem; border-radius:.4rem;}
 
+.consult_cpm{font-size:.3rem;}
+.consult_cpm span{font-size:.36rem;}
+.consult_cpa{width:2.2rem; font-size:.24rem; line-height:.7rem; padding-left:.2rem;}
+.consult_cpa .icon{font-size:.2rem; margin-right:.1rem;}
+
 /* FAQ */
 .faq_filter{padding-top:.65rem; display:grid; grid-template-columns:1fr 1fr; gap:.2rem;}
 .faq_filter_btn{width:100%; height:.9rem; padding:0 .2rem; font-size:.24rem;}
@@ -253,6 +264,13 @@
 .ab_sec{padding-top:46px;}
 .ab_h{font-size:20px; font-weight:500; color:#17378C; line-height:1.6;}
 .ab_p{font-size:15px; line-height:2.1; color:#4A4A4A; padding-top:14px;}
+.news_tabs{display:flex; gap:10px; background-color:#F7F7F7; padding:9px; border-radius:10px;}
+.news_tabs li{flex:1 1 33.3%; height:52px; border:0; border-radius:6px; cursor:pointer;
+	background-color:transparent; color:#464646; font-size:17px; font-weight:500; line-height:52px; text-align:center; letter-spacing:.02em;
+	transition:background-color .25s ease, color .25s ease;}
+.news_tabs li:hover{color:#283c87;}
+.news_tabs li.is-active{background-color:#283c87; color:#FFFFFF;}
+.nw_list{padding-top:20px;}
 .nw_list li{display:flex; align-items:center; gap:26px; padding:26px 0; border-bottom:1px solid #EFEFEF;}
 .nw_date{font-size:15px; color:#334A7F; width:96px; flex:none;}
 .nw_tag{font-size:13px; color:#334A7F; border:1px solid #D5DAE6; padding:2px 10px;}
@@ -261,10 +279,12 @@
 
 @media only screen and (max-width: 1200px){
 .ab_page{padding:.6rem 0 .8rem 0;}
-.ab_box{width:100%; padding:0 .3rem; box-sizing:border-box;}
+.ab_box{width:100%; box-sizing:border-box;}
 .ab_sec{padding-top:.4rem;}
 .ab_h{font-size:.32rem;}
 .ab_p{font-size:.26rem; line-height:1.9; padding-top:.16rem;}
+.news_tabs{gap:8px; padding:6px;}
+.news_tabs li{height:.8rem; font-size:.28rem; line-height:.8rem;}
 .nw_list li{flex-wrap:wrap; gap:.1rem .2rem; padding:.3rem 0;}
 .nw_date{width:auto; font-size:.24rem;}
 .nw_tag{font-size:.2rem; padding:.02rem .1rem;}
@@ -314,6 +334,8 @@
 .sup_tel img{margin-right:10px;}
 .sup_tel strong{font-size:22px; font-family:'Barlow Condensed',sans-serif; margin-left:14px; letter-spacing:.02em;}
 .sup_mail{display:flex; align-items:center; font-size:14px; color:#17378C; padding-top:10px;}
+.sup_mail a{color:#17378C;}
+.sup_mail a:hover{opacity:.8; text-decoration:underline;}
 .sup_mail .icon{margin-right:10px; font-size:16px;}
 .sup_cards{width:1220px; max-width:94%; margin:70px auto 0 auto; display:flex; justify-content:space-between;}
 .sup_card{width:calc(25% - 15px); background:#F5F6F8; padding:38px 26px 44px 26px; text-align:center;}
@@ -332,6 +354,8 @@
 .sup_step_n{font-size:15px; color:#FFFFFF; font-family:'Barlow Condensed',sans-serif; letter-spacing:.06em;}
 .sup_step_p{font-size:13px; line-height:1.9; color:#D5DCEC; padding-top:8px;}
 .sup_step_tel{font-size:13px; color:#FFFFFF; padding-top:8px;}
+.sup_step_tel a{color:#FFFFFF;}
+.sup_step_tel a:hover{opacity:.8; text-decoration:underline;}
 .sup_stop{width:1220px; max-width:94%; margin:0 auto; padding:80px 0 100px 0; display:flex; align-items:center;}
 .sup_stop_img{width:34%; flex:none; margin-right:60px;}
 .sup_stop_img img{width:100%; display:block;}
@@ -645,12 +669,12 @@
 @media only screen and (max-width: 1200px){
   .ind_list{width:100%; max-width:100%; padding:.4rem .24rem .6rem .24rem; box-sizing:border-box;}
   .ind_grid{display:flex; flex-wrap:wrap; justify-content:space-between;}
-  .ind_card{width:calc(50% - .08rem); margin:0 0 .2rem 0;}
+  .ind_card{width:calc(50% - .16rem); margin:0 0 .3rem 0;}
   .ind_card:nth-child(4n),.ind_card:nth-child(2n){margin-right:0;}
   .ind_card a{aspect-ratio:252/416;}
-  .ind_card_mask{padding-top:.28rem;}
-  .ind_card_t{font-size:.3rem;}
-  .ind_card_s{font-size:.2rem; padding-top:.08rem;}
+  .ind_card_mask{padding-top:.65rem;}
+  .ind_card_t{font-size:.34rem;}
+  .ind_card_s{font-size:.17rem; padding-top:.08rem;}
 }
 
 /* ===== 资料下载（support/download.html） ===== */
@@ -703,8 +727,9 @@
 .dl2_intro{font-size:13px; line-height:2; color:#3E3F43;}
 .dl2_intro a{color:#17378C; border-bottom:1px solid #17378C;}
 .dl2_filter{display:flex; flex-wrap:wrap; gap:14px; padding:30px 0 10px 0;}
-.dlf_sel{width:200px; height:44px; border:1px solid #D9D9D9; background:#fff; font-size:13px; color:#3E3F43; padding:0 10px;}
-.dl_cat{padding-top:46px; border-bottom:1px solid #EDEDED; padding-bottom:40px;}
+.dlf_btn{width:200px; height:44px; border:1px solid #D9D9D9; background:#fff; font-size:13px; color:#3E3F43; padding:0 12px; display:block; line-height:42px; box-sizing:border-box; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; transition:border-color .2s ease,color .2s ease;}
+.dlf_btn:hover{border-color:#17378C; color:#17378C;}
+.dl_cat{scroll-margin-top:120px; padding-top:46px; border-bottom:1px solid #EDEDED; padding-bottom:40px;}
 .dl_cat_t{font-size:19px; color:#1E1E1E; font-weight:500;}
 .dl_cat_body{display:flex; align-items:flex-start; padding-top:20px;}
 .dl_cat_img{width:230px; flex:none; margin-right:40px;}
@@ -722,8 +747,8 @@
   .dl2_page{width:100%; max-width:100%; padding:.4rem .3rem .6rem .3rem; box-sizing:border-box;}
   .dl2_intro{font-size:.24rem; line-height:1.9;}
   .dl2_filter{gap:.14rem; padding:.24rem 0 .1rem 0;}
-  .dlf_sel{width:calc(50% - .07rem); height:.9rem; font-size:.24rem;}
-  .dl_cat{padding-top:.4rem; padding-bottom:.3rem;}
+  .dlf_btn{width:calc(50% - .07rem); height:.9rem; font-size:.24rem; line-height:.88rem; padding:0 .16rem;}
+  .dl_cat{scroll-margin-top:1.6rem; padding-top:.4rem; padding-bottom:.3rem;}
   .dl_cat_t{font-size:.3rem;}
   .dl_cat_body{display:block; padding-top:.2rem;}
   .dl_cat_img{width:2.4rem; margin:0 0 .2rem 0;}
@@ -745,3 +770,24 @@
 .ind_list2 b{font-weight:500;}
 
 .weld_pic_cap{font-size:13px; color:#767676; padding-top:10px;}
+
+/* 集团介绍：业务领域放射图 */
+.gp_areas_img{width:720px; max-width:100%; flex:none; margin-left:auto;}
+.gp_areas_img img{width:100%; display:block;}
+
+/* 独立视频页 */
+.video_page{margin:26px 0 6px 0;}
+.video_page__player{position:relative; width:100%; padding-top:56.25%; background:#000; border-radius:4px; overflow:hidden;}
+.video_page__player video{position:absolute; left:0; top:0; width:100%; height:100%;}
+.video_page__hint{font-size:12px; color:#898989; padding-top:12px;}
+.video_page__hint a{color:#17378C; border-bottom:1px solid #17378C;}
+.video_spec{padding:6px 0 0 0;}
+.video_spec li{display:flex; padding:9px 0; border-bottom:1px solid #EDEDED; font-size:14px; color:#3E3F43;}
+.video_spec li span{width:110px; flex:none; color:#898989;}
+.video_rel{padding-top:8px;}
+.video_rel li{padding:8px 0;}
+.video_rel a{display:inline-flex; align-items:center; gap:8px; font-size:14px; color:#17378C;}
+.video_rel a:hover{opacity:.8;}
+.video_rel__ico{display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; border-radius:3px; background:#E62117; color:#fff; font-size:9px;}
+.video_cta{padding-top:24px;}
+.video_cta a{font-size:14px; color:#17378C; border-bottom:1px solid #17378C;}
