@@ -5,14 +5,14 @@
 .header_right{height:calc(100vh - 1.1rem); width:100%; padding:0 .3rem 1rem .3rem; position:absolute; top:1.1rem; left:0; background-color:#FFFFFF; box-sizing:border-box; overflow-y:auto; display:none;}
 .nav{display:block; padding-left:0}
 .nav li{border-bottom:#C7C7C7 1px solid; position:relative; padding:.29rem 0 .29rem .3rem;}
-.nav li > a{color:#1E1E1E; font-size:.32rem; line-height:1rem; margin:0;}
+.nav li > a{color:#1E1E1E; font-size:.32rem; font-weight:bold; line-height:1rem; margin:0;}
 .nav li > a::after{display:none;}
 .nav li > i{width:.38rem; height:.38rem; padding:.2rem; position:absolute; top:.4rem; right:.25rem;}
 .nav li > i:after{content: ''; width:.4rem; height:.02rem; background-color:#17378C; position:absolute; top:50%; left:.2rem;}
 .nav li > i:before{content: ''; width:.02rem; height:.4rem; background-color:#17378C; position:absolute; top:.2rem; left:50%;}
 .nav li > i.on:before{display:none;}
 .nav_sub_sp{display:flex; flex-wrap:wrap; justify-content:space-between;}
-.nav_sub_sp a{width:48%; font-size:.28rem; line-height:1rem; letter-spacing:.1em;}
+.nav_sub_sp a{width:48%; color:#666666; font-size:.28rem; line-height:1rem; letter-spacing:.1em;}
 .header_reverse{display:block; flex-direction:row-reverse; align-items:center;}
 .header_tel{width:5rem; margin:.55rem auto 0 auto;}
 .header_tel dd{width:.75rem; text-align:center;}
@@ -238,26 +238,26 @@ body{font-size:.24rem; line-height:.4rem;}
 @media only screen and (max-width: 1200px) {
 
 /* ===== 行业与应用・流体（SP） ===== */
-.fluid_hero{margin-top:1.3rem; height:9.6rem; background-image:url(../images/fluid_hero_sp.jpg); background-position:center bottom; background-size:cover;}
+.fluid_hero{margin-top:0; height:14rem; background-image:url(../images/fluid_hero_sp.jpg); background-position:center bottom; background-size:cover;}
 .fluid_hero .path{display:none;}
 .fluid_hero_in{width:100%; padding:4.3rem .34rem 0; box-sizing:border-box;}
 .fluid_hero_ttl{display:block;}
-.fluid_hero_ttl h2{font-size:.64rem; line-height:1.2;}
-.fluid_hero_ttl p{font-size:.26rem; padding:.16rem 0 0 0; line-height:1.6; color:#D8DEE9;}
+.fluid_hero_ttl h2{font-size:.7rem; line-height:1.2;}
+.fluid_hero_ttl p{font-size:.24rem; padding:.16rem 0 0 0; line-height:1.6; color:#D8DEE9;}
 
 .fluid_body{display:block; width:100%; padding:0 .24rem;}
 .fluid_side{position:relative; z-index:3; width:100%; margin:-.7rem 0 0 0;}
-.fluid_toc{padding:0; border-radius:.1rem; box-shadow:0 .06rem .3rem rgba(0,0,0,.10);}
+.fluid_toc{padding:0; border-radius:.1rem; box-shadow:0 .06rem .3rem rgba(0,0,0,.10); background:none; box-shadow:none;}
 .fluid_toc h3{display:none;}
-.fluid_toc_ul{display:flex; overflow-x:auto; -webkit-overflow-scrolling:touch; padding:.12rem 0;}
-.fluid_toc_ul li{padding:.22rem .3rem; flex:none; min-height:.62rem;}
+.fluid_toc_ul{height:1.5rem; display:flex; align-items:center; overflow-x:auto; -webkit-overflow-scrolling:touch; padding:0; margin-left:0; background-color:#FFFFFF; border-radius:5px;}
+.fluid_toc_ul li{max-width:2.1rem; padding:.22rem .3rem; flex:none;}
 .fluid_toc_ul li::before{display:none;}
 .fluid_toc_ul li a{font-size:.26rem; color:#6E6E6E; line-height:1.3;}
 .fluid_toc_ul li.on a{color:#17378C; font-weight:bold;}
 .fluid_toc_btn{display:none;}
-.fluid_toc_qr{display:flex; align-items:center; justify-content:center; padding:.5rem .3rem .4rem; text-align:left;}
-.fluid_toc_qr img{width:1.4rem; margin:0 .24rem 0 0; order:2;}
-.fluid_toc_qr p{font-size:.24rem; color:#6E6E6E; padding:0; line-height:1.5;}
+.fluid_toc_qr{display:flex; align-items:center; justify-content:center; padding:.65rem .3rem .4rem; text-align:left;}
+.fluid_toc_qr img{width:1.95rem; margin:0 0 0 .4rem; order:2;}
+.fluid_toc_qr p{font-size:.26rem; color:#6E6E6E; padding:0; line-height:1.5;}
 .fluid_toc_tel{border-top:none; margin:0; padding:0 0 .4rem 0;}
 
 .fluid_main{width:100%; padding:.5rem .1rem 0 .1rem;}
@@ -282,14 +282,14 @@ body{font-size:.24rem; line-height:.4rem;}
 .fluid_point h3 span{padding-right:.1rem;}
 .fluid_point_txt{font-size:.26rem; line-height:1.85; padding-top:.24rem;}
 .fluid_subttl{font-size:.3rem; padding-top:.6rem;}
-.fluid_fig{padding-top:.4rem;}
+.fluid_fig{padding-top:.4rem; margin:0;}
 .fluid_fig img{width:100%; height:auto;}
 .fluid_more{font-size:.26rem; margin-top:.3rem;}
 
 .fluid_video{padding-top:.5rem;}
 .fluid_video h4{font-size:.28rem; padding-bottom:.2rem;}
 .fluid_video img{width:100%;}
-.fluid_video > a::after{width:.9rem; height:.62rem; margin:-.31rem 0 0 -.45rem;}
+.fluid_video a::after{width:.9rem; height:.62rem; margin:-.31rem 0 0 -.45rem;}
 
 .fluid_case{display:block; padding-top:.4rem;}
 .fluid_case_img{width:100%;}
@@ -480,8 +480,8 @@ html,body{overflow-x:hidden;}
 
 @media only screen and (max-width: 1200px){
   /* 行业页侧栏：手机端只保留横向目录，隐藏联系/二维码块 */
-  .fluid_toc_qr,.fluid_toc_tel{display:none;}
-  .fluid_side{margin:-.5rem 0 0 0;}
+  .fluid_toc_tel{display:none;}
+  .fluid_side{margin:-2.6rem 0 0 0; top:0;}
 
   /* 行业与应用一览：两列 */
   .ind_list{width:100%; max-width:100%; padding:.4rem .24rem .6rem .24rem; box-sizing:border-box;}

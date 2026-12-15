@@ -52,6 +52,7 @@
 			<a href="../case/aerospace.html">航空宇宙</a>
 			<a href="../case/factory.html">生产现场</a>
 			<a href="../case/casestudy.html">其他</a>
+			<a href="../case/casestudy.html">客户案例</a>
 		  </div>
 		</li>
 	    <li class="nav_li"><a href="../about/index.html">关于Photron</a><i class="nav_li_i"></i>
@@ -422,6 +423,7 @@
           </div>
           <p class="contact_card__company">活图隆（上海）商贸有限公司</p>
           <p class="contact_card__address">地址：上海市长宁区天山路600弄1号同达创业大厦1601室</p>
+		  <p class="pt20"><img src="../images/header_wiexin.jpg" alt="Photron 官方微信二维码" width="195"></p>
         </div>
       </div>
     </div>
@@ -487,7 +489,7 @@
           </div>
 
           <div class="contact_form_row contact_form_row_radio">
-            <p class="contact_form_label contact_form_label_plain">咨询内容</p>
+            <p class="contact_form_label">咨询内容</p>
             <div class="contact_form_field">
               <div class="contact_form_radios">
                 <label class="contact_form_radio"><input type="radio" name="inquiry" value="catalog"><span>申请目录</span></label>
@@ -498,6 +500,16 @@
                 <label class="contact_form_radio"><input type="radio" name="inquiry" value="other"><span>其他</span></label>
               </div>
               <textarea class="contact_form_textarea" name="content" rows="8"></textarea>
+            </div>
+          </div>
+		
+		  <div class="contact_form_row">
+            <label class="contact_form_label" for="cf_area"><span class="contact_form_req">*</span>验证码</label>
+            <div class="contact_form_field flex">
+              <div class="contact_form_select">
+                <input class="contact_form_input" required>
+              </div>
+                <img class="js-contact-captcha-img" src="data:image/png;base64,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" alt="验证码" title="点击刷新" style="height:55px;margin-left:10px;vertical-align:middle;cursor:pointer;">
             </div>
           </div>
         </div>
@@ -513,7 +525,8 @@
 
 </div>
 
-<p class="pagetop" id="pagetop"><a href="#top" aria-label="PAGE TOP"><svg class="icon" aria-hidden="true"><use xlink:href="#icon-right"></use></svg></a></p>
+<p class="pagetop" id="pagetop"><a href="#top"><picture>
+          <source media="(max-width: 800px)" srcset="../images/pagetop_sp.svg"><img src="../images/pagetop.svg" width="65"></picture></a></p>
 <footer class="footer_bg ani_top01">
   <div class="footer_box">
 	<h1><a href="../index.html"><img src="../images/footer_logo.svg" width="215" alt="" /></a></h1>

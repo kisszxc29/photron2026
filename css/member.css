@@ -69,7 +69,7 @@
 /* 03. 登录・注册
    ========================================================================== */
 .member_auth{padding-bottom:10px;}
-.member_auth__card{position:relative; z-index:2; width:1026px; max-width:calc(100% - 80px); margin:0 auto; padding:50px 0 40px 0; border-radius:4px; background:#FDFDFD; box-sizing:border-box;}
+.member_auth__card{position:relative; z-index:2; width:1026px; max-width:calc(100% - 80px); margin:0 auto; padding:50px 0 40px 0; border-radius:4px; background:rgba(255,255,255,.9); box-sizing:border-box;}
 .member_auth__brand{text-align:center;}
 .member_auth__brand img{width:188px; height:auto; margin:0 auto;}
 .member_auth__sub{margin-top:6px; font-size:17px; line-height:1.6; color:#1E1E1E;}
@@ -77,11 +77,8 @@
 
 .member_auth__side{width:250px; flex:none;}
 .member_auth__sttl{margin-bottom:22px; font-size:19px; font-weight:500; line-height:1.4; color:#1E1E1E; text-align:center;}
-.member_auth__qr{position:relative; width:272px; height:272px; margin:0 auto; border:#EFEFEF 1px solid; background:#FFFFFF; box-sizing:border-box; overflow:hidden;}
-.member_auth__qr img{width:100%; height:auto; display:block;}
-/* 默认微信框 300×400，二维码在 y=66–309，上移去掉标题，框住整张码 */
-.member_auth__qr.is-wechat .wechat-qr-scale{position:absolute; left:50%; top:-58px; width:300px; height:400px; margin-left:-150px;}
-.member_auth__qr.is-wechat .wechat-qr-scale iframe{width:300px!important; height:400px!important; border:0;}
+.member_auth__qr{width:188px; height:188px; margin:0 auto; border:#EFEFEF 1px solid; background:#FFFFFF; box-sizing:border-box; overflow:hidden;}
+.member_auth__qr img{width:100%; height:auto;}
 .member_auth__tip{margin-top:9px; font-size:14px; color:#1E1E1E; text-align:center;}
 .member_auth__agree{margin-top:12px; font-size:13px; line-height:1.7; color:#767676; text-align:center; white-space:nowrap;}
 .member_auth__agree a{color:#767676; text-decoration:underline;}
@@ -92,7 +89,7 @@
 .member_auth__divider{width:1px; flex:none; margin:0 87px 0 45px; background:#E0E0E0;}
 
 .member_auth__form{width:394px; flex:none;}
-.member_auth__tabs{display:flex; gap:44px; margin-bottom:21px; border-bottom:#E0E0E0 1px solid;}
+.member_auth__tabs{display:flex; justify-content:center; gap:44px; margin-bottom:21px; border-bottom:#E0E0E0 1px solid;}
 .member_auth__tabs button{position:relative; padding:0 0 13px 0; border:0; background:none; font-family:inherit; font-size:16px; line-height:1.4; letter-spacing:.02em; color:#3E3F43; cursor:pointer;}
 .member_auth__tabs button::after{content:""; position:absolute; left:0; right:0; bottom:-1px; height:2px; background:transparent; transition:background .2s;}
 .member_auth__tabs button.is-active{color:#1E1E1E;}
@@ -117,33 +114,33 @@
 
 .member_auth__back{position:relative; z-index:2; display:block; width:200px; margin:40px auto 0 auto; font-size:14px; color:#17378C; text-align:center;}
 .member_auth__back:hover{text-decoration:underline;}
-.member_auth__visual{position:relative; z-index:1; width:1590px; max-width:100%; margin:-120px auto 0 auto;}
+.member_auth__visual{position:relative; z-index:1; width:1590px; max-width:100%; margin:-105px auto 0 auto;}
 .member_auth__visual img{width:100%; height:auto;}
 
 /* 注册 · Step 1 */
-.member_reg__intro{display:flex; padding:0 94px; margin-top:64px;}
+.member_reg__intro{display:flex; padding:0 90px; margin-top:64px;}
 .member_reg__benefits{width:366px; flex:none;}
 .member_reg__benefits h3{margin-bottom:48px; font-size:24px; font-weight:700; line-height:1.3; letter-spacing:.02em; color:#17378C;}
 .member_reg__list li{position:relative; margin-bottom:22px;}
 .member_reg__list li::before{content:""; position:absolute; left:-17px; top:10px; width:6px; height:6px; border-radius:50%; background:#17378C;}
 .member_reg__list h4{font-size:19px; font-weight:500; line-height:1.4; color:#1E1E1E;}
 .member_reg__list p{margin-top:6px; font-size:14px; line-height:1.6; color:#3E3F43;}
-.member_reg__steps{display:flex; align-items:flex-start; justify-content:space-between; width:540px; flex:none; margin-left:4px; padding-left:42px; border-left:#E0E0E0 1px solid; box-sizing:border-box;}
+.member_reg__steps{display:flex; align-items:flex-start; justify-content:space-between; width:520px; flex:none; margin-left:4px; padding-left:42px; border-left:#E0E0E0 1px solid; box-sizing:border-box;}
 .member_reg__steps_list{padding-top:44px;}
 .member_reg__step{display:grid; grid-template-columns:42px 1fr; gap:0 20px; margin-bottom:78px;}
 .member_reg__step_no{grid-row:span 2; font-size:14px; line-height:1.4; color:#1E1E1E;}
 .member_reg__step_no .member_badge{margin-top:4px;}
 .member_reg__step_ttl{font-size:21px; font-weight:500; line-height:1.5; color:#1E1E1E;}
 .member_reg__step_desc{grid-column:2; margin-top:2px; font-size:14px; color:#3E3F43;}
-.member_reg__step_desc a{color:#17378C;}
-.member_reg__step_desc a:hover{text-decoration:underline;}
 .member_reg__step_note{grid-column:2; margin-top:10px; font-size:13px; line-height:1.8; color:#767676;}
 .member_reg__step_note a{color:#767676; text-decoration:underline;}
 .member_reg__step_note a:hover{color:#17378C;}
-.member_reg__qr{position:relative; width:272px; height:272px; flex:none; margin-top:5px; overflow:hidden; border:#EFEFEF 1px solid; background:#FFFFFF; box-sizing:border-box;}
-.member_reg__qr img{width:272px; height:auto; display:block;}
-.member_reg__qr.is-wechat .wechat-qr-scale{position:absolute; left:50%; top:-58px; width:300px; height:400px; margin-left:-150px;}
-.member_reg__qr.is-wechat .wechat-qr-scale iframe{width:300px!important; height:400px!important; border:0;}
+.member_reg__qr{width:185px; flex:none; margin-top:5px;}
+.member_reg__qr img{width:185px; height:auto;}
+/* 微信 WxLogin 默认约 300×400 */
+.member_reg__qr.is-wechat{overflow:hidden; width:240px; height:320px;}
+.member_reg__qr .wechat-qr-scale{width:300px; height:400px; transform:scale(0.8); transform-origin:top left;}
+.member_reg__qr .wechat-qr-scale iframe{width:300px!important; height:400px!important;}
 
 /* 注册 · Step 2 */
 .member_reg__head{display:flex; align-items:center; justify-content:center; gap:12px; margin-bottom:56px;}
@@ -154,14 +151,6 @@
 .member_form_grid .member_input{height:44px;}
 .member_reg__agree{display:flex; justify-content:center; margin:47px 0 19px 0;}
 .member_reg__submit{display:flex; width:394px; margin:0 auto;}
-.member_reg__submit:disabled{opacity:.72; cursor:default; pointer-events:none;}
-.member_loading{position:fixed; inset:0; z-index:9999; display:flex; align-items:center; justify-content:center;}
-.member_loading[hidden]{display:none!important;}
-.member_loading__mask{position:absolute; inset:0; background:rgba(0,0,0,.45);}
-.member_loading__box{position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; gap:14px; padding:28px 36px; background:rgba(20,28,56,.92); border-radius:8px; box-shadow:0 10px 30px rgba(0,0,0,.28);}
-.member_loading__ico{display:block; animation:member-spin 1s linear infinite;}
-.member_loading__t{margin:0; font-size:14px; color:#fff; letter-spacing:.04em;}
-@keyframes member-spin{to{transform:rotate(360deg);}}
 
 /* 04. 会员中心布局
    ========================================================================== */
@@ -296,8 +285,8 @@
 .member_form_grid.is-single{grid-template-columns:520px; justify-content:center; padding:0; row-gap:26px;}
 .member_form_grid.is-single .member_field{width:520px;}
 
-/* 寻回密码：说明文字与表单对齐（勿影响注册页 .member_reg__intro 三栏布局） */
-.member_auth__card > p.member_reg__intro{max-width:520px; margin:24px auto 0; text-align:left; display:block; padding:0;}
+/* 寻回密码：说明文字与表单对齐 */
+.member_reg__intro{margin:50px auto 0 auto; padding:0 80px; text-align:left;}
 .member_reg__after{max-width:520px; margin:0 auto; text-align:left;}
 
 /* 个人主页：头像与修改按钮 */

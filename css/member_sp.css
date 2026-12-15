@@ -80,6 +80,8 @@
 .member_reg__step_note{font-size:.22rem;}
 .member_reg__qr{width:3.7rem; margin:.3rem auto 0 auto;}
 .member_reg__qr img{width:3.7rem; height:auto;}
+.member_reg__qr.is-wechat{width:4.8rem; height:6.4rem; overflow:hidden; margin-left:auto; margin-right:auto;}
+.member_reg__qr .wechat-qr-scale{width:300px; height:400px; transform:scale(0.8); transform-origin:top left;}
 
 /* 注册 · Step 2 */
 .member_reg__head{gap:.16rem; margin-bottom:.5rem;}
